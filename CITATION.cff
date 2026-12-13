@@ -11,4 +11,4 @@ version: 1.0.0
 date-released: 2026-12-12
 abstract: "Repositorio de materiales, documentación y procedimientos analíticos para el estudio de las propiedades psicométricas de la versión de ocho reactivos de la Environmental Reward Observation Scale (EROS-8) en adultos mexicanos en tratamiento residencial por trastornos por uso de sustancias. Incluye scripts, documentación metodológica y recursos para facilitar la reproducibilidad de los análisis."
 license: CC-BY-NC-ND-4.0
-repository-code: "https://github.com/cenivra/eros-8"
+repository-code: "https://github.com/cenivra/eros-8-psychometric-evaluation"
