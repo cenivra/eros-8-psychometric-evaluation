@@ -1,5 +1,5 @@
 # 05_irt_e_invarianza.R — Evaluación IRT (GRM por subescala) y análisis de viabilidad de invarianza
-source(file.path("G:/Mi unidad/Validacion_BADS_Adicciones/Validacion EROS/AUDITORIA_INTEGRAL_EROS/FASE_2_RESULTADOS_DEFINITIVOS/07_SCRIPTS_REPRODUCIBLES", "00_config_y_datos.R"))
+if (!exists("df_analitica")) source(if (file.exists("scripts/R/fase2/00_config_y_datos.R")) "scripts/R/fase2/00_config_y_datos.R" else "00_config_y_datos.R")
 .libPaths(c(DIR_RLIB, .libPaths()))
 suppressPackageStartupMessages({ library(mirt); library(ggplot2) })
 set.seed(2026)

@@ -1,5 +1,5 @@
 # 03_fiabilidad_y_test_retest.R — Consistencia interna (con IC bootstrap) y estabilidad temporal EROS-8
-source(file.path("G:/Mi unidad/Validacion_BADS_Adicciones/Validacion EROS/AUDITORIA_INTEGRAL_EROS/FASE_2_RESULTADOS_DEFINITIVOS/07_SCRIPTS_REPRODUCIBLES", "00_config_y_datos.R"))
+if (!exists("df_analitica")) source(if (file.exists("scripts/R/fase2/00_config_y_datos.R")) "scripts/R/fase2/00_config_y_datos.R" else "00_config_y_datos.R")
 suppressPackageStartupMessages({ library(psych); library(boot); library(ggplot2) })
 set.seed(2026)
 

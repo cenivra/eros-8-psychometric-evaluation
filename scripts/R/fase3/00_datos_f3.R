@@ -1,25 +1,28 @@
 # 00_datos_f3.R — Carga en solo lectura y puntuación definitiva EROS-8 (sin re-inversión en R)
-# Nota documental: Los reactivos inversos (P2, P5, P6, P7, P9) fueron recodificados manualmente
-# durante la captura en Excel, por lo que los valores ya están orientados hacia mayor reforzamiento.
-
 suppressPackageStartupMessages({
   library(readxl)
   library(dplyr)
   library(tidyr)
 })
 
-RAIZ_PROYECTO <- Sys.getenv("EROS_RAIZ", unset = "G:/Mi unidad/Validacion_BADS_Adicciones")
-RUTA_MAESTRA  <- file.path(RAIZ_PROYECTO, "BADS_EROS.xlsx")
-RUTA_REGISTRO <- Sys.getenv(
-  "EROS_REGISTRO",
-  unset = "G:/Mi unidad/Pacientes Under The Tree Potrerillos/Archivos excel/Registro Quincenal/Registro Quincenal BADS EROS ATQ.xlsx"
-)
-
-DIR_F2_RLIB <- file.path(RAIZ_PROYECTO, "Validacion EROS", "AUDITORIA_INTEGRAL_EROS", "FASE_2_RESULTADOS_DEFINITIVOS", "r_lib")
-DIR_F3      <- file.path(RAIZ_PROYECTO, "Validacion EROS", "AUDITORIA_INTEGRAL_EROS", "FASE_3_CIERRE_VALIDACION")
-DIR_FIG     <- file.path(DIR_F3, "figuras")
+.find_common <- function() {
+  for (cand in c("scripts/R/common_paths.R", "../common_paths.R", "../../scripts/R/common_paths.R")) {
+    if (file.exists(cand)) return(cand)
+  }
+  stop("No se encontró scripts/R/common_paths.R")
+}
+source(.find_common())
+.paths <- resolve_eros_paths()
+REPO_ROOT     <- .paths$REPO_ROOT
+RUTA_MAESTRA  <- .paths$RUTA_MAESTRA
+RUTA_REGISTRO <- .paths$RUTA_REGISTRO
+DIR_F2_RLIB   <- .paths$DIR_RLIB
+DIR_F2_TABLAS <- .paths$DIR_OUT_F2
+DIR_F3        <- .paths$DIR_OUT_F3
+DIR_FIG       <- file.path(DIR_F3, "figuras")
+if (nzchar(DIR_F2_RLIB)) .libPaths(c(DIR_F2_RLIB, .libPaths()))
+dir.create(DIR_F3, recursive = TRUE, showWarnings = FALSE)
 dir.create(DIR_FIG, recursive = TRUE, showWarnings = FALSE)
-
 stopifnot(file.exists(RUTA_MAESTRA), file.exists(RUTA_REGISTRO))
 
 df_eros_raw <- as.data.frame(read_xlsx(RUTA_MAESTRA, sheet = "EROS"))

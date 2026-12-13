@@ -5,18 +5,20 @@ suppressPackageStartupMessages({
   library(tidyr)
 })
 
-# Rutas configurables (sin rutas fijas de usuario ni install.packages)
-RAIZ_PROYECTO <- Sys.getenv("EROS_RAIZ", unset = "G:/Mi unidad/Validacion_BADS_Adicciones")
-RUTA_MAESTRA  <- file.path(RAIZ_PROYECTO, "BADS_EROS.xlsx")
-RUTA_REGISTRO <- Sys.getenv(
-  "EROS_REGISTRO",
-  unset = "G:/Mi unidad/Pacientes Under The Tree Potrerillos/Archivos excel/Registro Quincenal/Registro Quincenal BADS EROS ATQ.xlsx"
-)
-
-DIR_FASE2  <- file.path(RAIZ_PROYECTO, "Validacion EROS", "AUDITORIA_INTEGRAL_EROS", "FASE_2_RESULTADOS_DEFINITIVOS")
-DIR_TABLAS <- file.path(DIR_FASE2, "06_TABLAS_Y_FIGURAS_FINALES")
-DIR_RLIB   <- file.path(DIR_FASE2, "r_lib")
-
+.find_common <- function() {
+  for (cand in c("scripts/R/common_paths.R", "../common_paths.R", "../../scripts/R/common_paths.R")) {
+    if (file.exists(cand)) return(cand)
+  }
+  stop("No se encontró scripts/R/common_paths.R")
+}
+source(.find_common())
+.paths <- resolve_eros_paths()
+REPO_ROOT     <- .paths$REPO_ROOT
+RUTA_MAESTRA  <- .paths$RUTA_MAESTRA
+RUTA_REGISTRO <- .paths$RUTA_REGISTRO
+DIR_TABLAS    <- .paths$DIR_OUT_F2
+DIR_RLIB      <- .paths$DIR_RLIB
+if (nzchar(DIR_RLIB)) .libPaths(c(DIR_RLIB, .libPaths()))
 dir.create(DIR_TABLAS, recursive = TRUE, showWarnings = FALSE)
 stopifnot(file.exists(RUTA_MAESTRA), file.exists(RUTA_REGISTRO))
 

@@ -1,5 +1,5 @@
 # 01_afc_y_ceros_f3.R — Auditoría de ceros, revisión técnica del AFC (WLSMV, ULSMV, MLR) y sensibilidad
-source(file.path("G:/Mi unidad/Validacion_BADS_Adicciones/Validacion EROS/AUDITORIA_INTEGRAL_EROS/FASE_3_CIERRE_VALIDACION/scripts", "00_datos_f3.R"))
+if (!exists("df_f3")) source(if (file.exists("scripts/R/fase3/00_datos_f3.R")) "scripts/R/fase3/00_datos_f3.R" else "00_datos_f3.R")
 suppressPackageStartupMessages({ library(psych); library(lavaan) })
 set.seed(2026)
 

@@ -1,6 +1,4 @@
 # generar_figuras_manuscrito.R — Generación reproducible de figuras principales (1–4) y suplementarias (S1–S3)
-# Lee datos originales en solo lectura y resultados definitivos de Fase 2 / Fase 3. Sin valores escritos a mano.
-
 suppressPackageStartupMessages({
   library(readxl)
   library(dplyr)
@@ -10,16 +8,25 @@ suppressPackageStartupMessages({
   library(gridExtra)
 })
 
-RAIZ <- Sys.getenv("EROS_RAIZ", unset = "G:/Mi unidad/Validacion_BADS_Adicciones")
-DIR_F2 <- file.path(RAIZ, "Validacion EROS/AUDITORIA_INTEGRAL_EROS/FASE_2_RESULTADOS_DEFINITIVOS")
-DIR_F3 <- file.path(RAIZ, "Validacion EROS/AUDITORIA_INTEGRAL_EROS/FASE_3_CIERRE_VALIDACION")
-DIR_F4 <- file.path(RAIZ, "Validacion EROS/AUDITORIA_INTEGRAL_EROS/FASE_4_FIGURAS_MANUSCRITO")
-
-.libPaths(c(file.path(DIR_F2, "r_lib"), .libPaths()))
+.find_common <- function() {
+  for (cand in c("scripts/R/common_paths.R", "../common_paths.R", "../../scripts/R/common_paths.R")) {
+    if (file.exists(cand)) return(cand)
+  }
+  stop("No se encontró scripts/R/common_paths.R")
+}
+source(.find_common())
+.paths <- resolve_eros_paths()
+REPO_ROOT     <- .paths$REPO_ROOT
+RUTA_MAESTRA  <- .paths$RUTA_MAESTRA
+RUTA_REGISTRO <- .paths$RUTA_REGISTRO
+DIR_F2        <- .paths$DIR_OUT_F2
+DIR_F3        <- .paths$DIR_OUT_F3
+DIR_F4        <- .paths$DIR_OUT_F4
+DIR_LOGS      <- .paths$DIR_LOGS
+if (nzchar(.paths$DIR_RLIB)) .libPaths(c(.paths$DIR_RLIB, .libPaths()))
 suppressPackageStartupMessages(library(mirt))
-
-RUTA_MAESTRA  <- file.path(RAIZ, "BADS_EROS.xlsx")
-RUTA_REGISTRO <- Sys.getenv("EROS_REGISTRO", unset = "G:/Mi unidad/Pacientes Under The Tree Potrerillos/Archivos excel/Registro Quincenal/Registro Quincenal BADS EROS ATQ.xlsx")
+dir.create(DIR_F4, recursive = TRUE, showWarnings = FALSE)
+dir.create(DIR_LOGS, recursive = TRUE, showWarnings = FALSE)
 stopifnot(file.exists(RUTA_MAESTRA), file.exists(RUTA_REGISTRO))
 
 # Helper de exportación multipformato (PNG 300 dpi, PDF vectorial, SVG vectorial)
@@ -345,7 +352,7 @@ ps3 <- ggplot(df_s3, aes(x = est, y = Condicion, color = Tipo, shape = Tipo)) +
 guardar_fig(ps3, file.path(DIR_F4, "06_FIGURAS_SUPLEMENTARIAS"), "FiguraS3_Sensibilidad_AFC_Estimadores", 8.8, 4.2)
 
 # Registro de sesión
-sink(file.path(DIR_F4, "scripts", "sessionInfo_figuras.txt"))
+sink(file.path(DIR_LOGS, "sessionInfo_figuras_reproduced.txt"))
 cat("Fecha:", format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z"), "\n")
 print(sessionInfo())
 sink()

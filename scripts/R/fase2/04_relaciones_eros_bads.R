@@ -1,5 +1,5 @@
 # 04_relaciones_eros_bads.R — Análisis exhaustivo EROS-8 <-> BADS, datos faltantes (57 casos), multiplicidad e influyentes
-source(file.path("G:/Mi unidad/Validacion_BADS_Adicciones/Validacion EROS/AUDITORIA_INTEGRAL_EROS/FASE_2_RESULTADOS_DEFINITIVOS/07_SCRIPTS_REPRODUCIBLES", "00_config_y_datos.R"))
+if (!exists("df_analitica")) source(if (file.exists("scripts/R/fase2/00_config_y_datos.R")) "scripts/R/fase2/00_config_y_datos.R" else "00_config_y_datos.R")
 suppressPackageStartupMessages({ library(boot); library(ggplot2) })
 set.seed(2026)
 

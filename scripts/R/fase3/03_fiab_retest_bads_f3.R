@@ -1,5 +1,5 @@
 # 03_fiab_retest_bads_f3.R — Fiabilidad (sensibilidad ceros), Test-Retest (sensibilidad intervalo temporal) y BADS consolidado
-source(file.path("G:/Mi unidad/Validacion_BADS_Adicciones/Validacion EROS/AUDITORIA_INTEGRAL_EROS/FASE_3_CIERRE_VALIDACION/scripts", "00_datos_f3.R"))
+if (!exists("df_f3")) source(if (file.exists("scripts/R/fase3/00_datos_f3.R")) "scripts/R/fase3/00_datos_f3.R" else "00_datos_f3.R")
 suppressPackageStartupMessages({ library(psych); library(boot); library(ggplot2); library(openxlsx) })
 set.seed(2026)
 
@@ -104,7 +104,7 @@ tab_bads_284$p <- signif(tab_bads_284$p, 4)
 write.csv(tab_bads_284, file.path(DIR_F3, "T_F3_13_correlaciones_BADS_estricto_N284.csv"), row.names = FALSE)
 
 # 4. Consolidar resultados finales en 08_RESULTADOS_FINALES.csv y 07_TABLAS_FINALES.xlsx
-f2_tab <- "G:/Mi unidad/Validacion_BADS_Adicciones/Validacion EROS/AUDITORIA_INTEGRAL_EROS/FASE_2_RESULTADOS_DEFINITIVOS/06_TABLAS_Y_FIGURAS_FINALES"
+f2_tab <- if (dir.exists(DIR_F2_TABLAS) && length(list.files(DIR_F2_TABLAS, pattern = "^T01_")) > 0) DIR_F2_TABLAS else file.path(REPO_ROOT, "outputs", "baseline", "fase2_tables")
 wb <- createWorkbook()
 all_csvs <- c(
   sort(list.files(DIR_F3, pattern = "^T_F3_.*\\.csv$", full.names = TRUE)),

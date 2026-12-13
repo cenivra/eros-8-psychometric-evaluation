@@ -1,5 +1,5 @@
 # 01_codificacion_y_sensibilidad.R — Sensibilidad a ceros (0 vs NA) e inversión de F2 (5 - X)
-source(file.path("G:/Mi unidad/Validacion_BADS_Adicciones/Validacion EROS/AUDITORIA_INTEGRAL_EROS/FASE_2_RESULTADOS_DEFINITIVOS/07_SCRIPTS_REPRODUCIBLES", "00_config_y_datos.R"))
+if (!exists("df_analitica")) source(if (file.exists("scripts/R/fase2/00_config_y_datos.R")) "scripts/R/fase2/00_config_y_datos.R" else "00_config_y_datos.R")
 suppressPackageStartupMessages({ library(psych); library(lavaan) })
 set.seed(2026)
 

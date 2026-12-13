@@ -1,6 +1,6 @@
 # 02_irt_f3.R — Evaluación exhaustiva de viabilidad IRT (GRM): diagnóstico de M2=NA, escala 1-4 vs 0-4, modelos por subescala y 2D
-source(file.path("G:/Mi unidad/Validacion_BADS_Adicciones/Validacion EROS/AUDITORIA_INTEGRAL_EROS/FASE_3_CIERRE_VALIDACION/scripts", "00_datos_f3.R"))
-.libPaths(c(DIR_F2_RLIB, .libPaths()))
+if (!exists("df_f3")) source(if (file.exists("scripts/R/fase3/00_datos_f3.R")) "scripts/R/fase3/00_datos_f3.R" else "00_datos_f3.R")
+if (nzchar(DIR_F2_RLIB)) .libPaths(c(DIR_F2_RLIB, .libPaths()))
 suppressPackageStartupMessages({ library(mirt); library(ggplot2) })
 set.seed(2026)
 
