@@ -1,10 +1,10 @@
 # 05_irt_e_invarianza.R — Evaluación IRT (GRM por subescala) y análisis de viabilidad de invarianza
 if (!exists("df_analitica")) source(if (file.exists("scripts/R/fase2/00_config_y_datos.R")) "scripts/R/fase2/00_config_y_datos.R" else "00_config_y_datos.R")
-.libPaths(c(DIR_RLIB, .libPaths()))
+if (nzchar(DIR_RLIB)) .libPaths(c(DIR_RLIB, .libPaths()))
 suppressPackageStartupMessages({ library(mirt); library(ggplot2) })
 set.seed(2026)
 
-# Datos EROS-8 (excluyendo ID 88 todo-ceros -> N=288; también verificamos 0..4 vs 1..4)
+# Datos EROS-8 (muestra completa N=289, escala observada 0..4; ver Fase 3 para sensibilidad 1..4)
 d8 <- df_analitica[, e8_cols]
 names(d8) <- sub("^EROS_", "", names(d8))
 f1 <- c("P1", "P3", "P4", "P8", "P10")
@@ -66,8 +66,14 @@ ggsave(file.path(DIR_TABLAS, "F04_informacion_IRT_subescalas.png"), p_info, widt
 # Invarianza: evaluación descriptiva de grupos disponibles (15 mujeres vs 274 hombres)
 tab_sexo <- as.data.frame(table(df_analitica$Sexo, useNA = "ifany"))
 names(tab_sexo) <- c("Sexo", "n")
-tab_sexo$M_EROS8_Total <- sapply(tab_sexo$Sexo, function(s) round(mean(df_analitica$EROS8_Total[df_analitica$Sexo == s]), 2))
-tab_sexo$DE_EROS8_Total <- sapply(tab_sexo$Sexo, function(s) round(sd(df_analitica$EROS8_Total[df_analitica$Sexo == s]), 2))
+tab_sexo$M_EROS8_Total <- sapply(tab_sexo$Sexo, function(s) {
+  idx <- if (is.na(s)) is.na(df_analitica$Sexo) else (!is.na(df_analitica$Sexo) & df_analitica$Sexo == s)
+  round(mean(df_analitica$EROS8_Total[idx], na.rm = TRUE), 2)
+})
+tab_sexo$DE_EROS8_Total <- sapply(tab_sexo$Sexo, function(s) {
+  idx <- if (is.na(s)) is.na(df_analitica$Sexo) else (!is.na(df_analitica$Sexo) & df_analitica$Sexo == s)
+  round(sd(df_analitica$EROS8_Total[idx], na.rm = TRUE), 2)
+})
 write.csv(tab_sexo, file.path(DIR_TABLAS, "T20_resumen_descriptivo_sexo_EROS8.csv"), row.names = FALSE)
 
 print(tab_irt[, c("Escala", "Item", "a", "b1", "b2", "b3", "b4", "Fiab_marginal")])

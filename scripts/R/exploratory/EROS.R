@@ -1,7 +1,6 @@
 # ======================================================================
-# VALIDACIÓN PSICOMÉTRICA COMPLETA DE LA ESCALA EROS
+# VALIDACIÓN PSICOMÉTRICA COMPLETA DE LA ESCALA EROS (copia histórica adaptada)
 # ======================================================================
-# Autor: Lauro Gutiérrez C. 
 # Fecha: 2026
 # ======================================================================
 
@@ -9,14 +8,11 @@
 # 0. CONFIGURACIÓN INICIAL Y CARGA DE PAQUETES
 # ----------------------------------------------------------------------
 
-# Directorio de trabajo (ajústalo si es necesario)
-setwd("C:/Users/saraq/Mi unidad/Validacion_BADS_Adicciones/Validacion EROS")
-
-# Archivo 1: Base maestra (transversal, N=141)
-ruta_maestra <- "C:/Users/saraq/Mi unidad/Validacion_BADS_Adicciones/BADS_EROS.xlsx"
-
-# Archivo 2: Registro quincenal (longitudinal, para test-retest)
-ruta_registro <- "C:/Users/saraq/Mi unidad/Pacientes Under The Tree Potrerillos/Archivos excel/Registro Quincenal/Registro Quincenal BADS EROS ATQ.xlsx"
+# Rutas configurables mediante common_paths.R (sin rutas personales)
+source(if (file.exists("scripts/R/common_paths.R")) "scripts/R/common_paths.R" else "../common_paths.R")
+.paths <- resolve_eros_paths()
+ruta_maestra  <- .paths$RUTA_MAESTRA
+ruta_registro <- .paths$RUTA_REGISTRO
 
 # Paquetes necesarios
 required_pkgs <- c(
@@ -39,7 +35,7 @@ cat("\n====================================================================\n")
 cat("1. CARGA DE DATOS\n")
 cat("====================================================================\n")
 
-ruta <- "C:/Users/saraq/Mi unidad/Validacion_BADS_Adicciones/BADS_EROS.xlsx"
+ruta <- ruta_maestra
 
 # Hoja EROS
 df_eros <- read_xlsx(ruta, sheet = "EROS")
@@ -2735,7 +2731,7 @@ cat("====================================================================\n")
 # Verificar que df_registro existe
 if(!exists("df_registro")) {
   cat("⚠️ Cargando registro quincenal...\n")
-  ruta_registro <- "C:/Users/saraq/Mi unidad/Pacientes Under The Tree Potrerillos/Archivos excel/Registro Quincenal/Registro Quincenal BADS EROS ATQ.xlsx"
+  ruta_registro <- .paths$RUTA_REGISTRO
   df_registro <- readxl::read_xlsx(ruta_registro, sheet = "EROS")
 }
 cat("✓ Registro quincenal cargado:", nrow(df_registro), "filas\n")

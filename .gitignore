@@ -2,8 +2,6 @@
 data/raw/
 data/private/
 *.xlsx
-!outputs/baseline/**/*.xlsx
-!outputs/reproduced/**/*.xlsx
 *.jasp
 .RData
 .Rhistory
@@ -11,7 +9,12 @@ data/private/
 .env
 .env.local
 config/paths.local.toml
-config/config.local.yaml
+Rplots.pdf
+
+# Participant-level outputs & local reproductions (never commit)
+outputs/reproduced/
+**/T_F3_01_detalle_8_casos_con_ceros.csv
+**/base_analitica_eros_bads.csv
 
 # Caches and build artifacts
 .lake/build/

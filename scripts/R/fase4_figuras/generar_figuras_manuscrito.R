@@ -135,7 +135,7 @@ guardar_fig(p1, file.path(DIR_F4, "02_FIGURA_1_MODELO_AFC"), "Figura1_Modelo_AFC
 # ==============================================================================
 # FIGURA 2: Asociaciones entre dimensiones de EROS-8 y BADS (N = 288)
 # ==============================================================================
-tab_bads <- read.csv(file.path(DIR_F2, "06_TABLAS_Y_FIGURAS_FINALES", "T17_correlaciones_EROS8_BADS.csv"))
+tab_bads <- read.csv(file.path(DIR_F2, "T17_correlaciones_EROS8_BADS.csv"))
 b_sub <- tab_bads[tab_bads$Bloque == "BADS_Reconstruido_N288_289", ]
 
 # Extraer IC 95% de la columna texto "[lwr, upr]"
@@ -226,6 +226,7 @@ p3b <- ggplot(tr, aes(x = Media, y = Dif)) +
   tema_ed + theme(plot.title = element_text(size = 10.5, face = "bold"))
 
 p3 <- arrangeGrob(p3a, p3b, ncol = 2)
+dir.create(file.path(DIR_F4, "04_FIGURA_3_TEST_RETEST"), recursive = TRUE, showWarnings = FALSE)
 ggsave(file.path(DIR_F4, "04_FIGURA_3_TEST_RETEST", "Figura3_TestRetest_EROS8.png"), p3, width = 9.5, height = 4.4, dpi = 300, bg = "white")
 ggsave(file.path(DIR_F4, "04_FIGURA_3_TEST_RETEST", "Figura3_TestRetest_EROS8.pdf"), p3, width = 9.5, height = 4.4, device = cairo_pdf, bg = "white")
 svg(file.path(DIR_F4, "04_FIGURA_3_TEST_RETEST", "Figura3_TestRetest_EROS8.svg"), width = 9.5, height = 4.4, bg = "white")
