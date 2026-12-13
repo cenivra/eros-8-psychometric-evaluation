@@ -1,0 +1,22 @@
+# Private / local data & configuration (NEVER commit)
+data/raw/
+data/private/
+*.xlsx
+!outputs/baseline/**/*.xlsx
+!outputs/reproduced/**/*.xlsx
+*.jasp
+.RData
+.Rhistory
+.Rproj.user/
+.env
+.env.local
+config/paths.local.toml
+config/config.local.yaml
+
+# Caches and build artifacts
+.lake/build/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp
+*.log

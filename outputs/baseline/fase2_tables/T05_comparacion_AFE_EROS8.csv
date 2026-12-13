@@ -1,0 +1,4 @@
+"Modelo","Var_Explicada","TLI","RMSEA","BIC"
+"AFE 1 factor",0.441,0.727,0.184,102.72
+"AFE 2 factores",0.551,0.798,0.158,33.21
+"AFE 3 factores",0.642,0.925,0.096,-14.02

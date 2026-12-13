@@ -1,0 +1,12 @@
+# Ejemplo de configuración del entorno de ejecución (NO incluir rutas personales)
+project:
+  name: "Validacion_EROS8_Adicciones"
+  seed_cfa_bootstrap: 1000
+  alpha_fdr: 0.05
+
+paths:
+  # Definir mediante variables de entorno EROS_MAESTRA_PATH y EROS_REGISTRO_PATH
+  # o copiar este archivo a config/config.local.yaml (ignorado por Git)
+  master_dataset_env: "EROS_MAESTRA_PATH"
+  longitudinal_registry_env: "EROS_REGISTRO_PATH"
+  output_dir: "outputs/reproduced"

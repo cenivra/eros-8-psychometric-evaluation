@@ -1,0 +1,4 @@
+"Medida","N","Media_T1","DE_T1","Media_T3","DE_T3","Pearson_r","Spearman_rho","ICC_tipo","ICC","ICC_IC95","Dif_media_T3_T1","DE_dif","BlandAltman_LoA_95","EEM_ICC","EEM_diff","MDC_95","t_pareada","p_pareada","d_Cohen"
+"EROS-8 Total",46,24.54,4.67,27.28,4.26,0.476,0.473,"ICC(2,1) acuerdo absoluto",0.402,"[0.097, 0.631]",2.74,4.58,"[-6.24, 11.72]",3.61,3.24,10,4.054,2e-04,0.587
+"EROS-8 Factor 1 (Social)",46,15.91,3.4,17.3,3.02,0.294,0.316,"ICC(2,1) acuerdo absoluto",0.271,"[0.002, 0.509]",1.39,3.83,"[-6.12, 8.90]",2.91,2.71,8.06,2.462,0.0177,0.409
+"EROS-8 Factor 2 (Negativo)",46,8.63,2.23,9.98,2.68,0.184,0.32,"ICC(2,1) acuerdo absoluto",0.16,"[-0.096, 0.410]",1.35,3.16,"[-4.84, 7.54]",2.05,2.23,5.68,2.896,0.0058,0.603

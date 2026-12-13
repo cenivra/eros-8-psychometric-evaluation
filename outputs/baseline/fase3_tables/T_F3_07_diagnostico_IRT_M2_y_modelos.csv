@@ -1,0 +1,7 @@
+"Modelo","N","N_items","Categorias","Convergio","M2_calculable","M2","df","p_M2","RMSEA_M2","CFI_M2","Motivo_o_Error","Fiab_marginal"
+"F1 unidim (escala 0-4 con 14 ceros, N=289)",289,5,5,TRUE,FALSE,NA,NA,NA,NA,NA,"No estimable: Statistic cannot be calculated (too few degrees of freedom)","0.785"
+"F1 unidim (escala 1-4 estricto, N=285)",285,5,4,TRUE,FALSE,NA,NA,NA,NA,NA,"No estimable: Statistic cannot be calculated (too few degrees of freedom)","0.778"
+"F2 unidim (escala 1-4 estricto, N=285)",285,3,4,TRUE,FALSE,NA,NA,NA,NA,NA,"No estimable: Statistic cannot be calculated (too few degrees of freedom)","0.639"
+"Total 1D violado (escala 1-4 estricto, N=285)",285,8,4,TRUE,TRUE,19.06,4,0.000766,0.115,0.516,"OK","0.813"
+"EROS-8 Bidimensional 2D-GRM (escala 1-4, N=285)",285,8,4,TRUE,TRUE,20.7,3,0.000122,0.144,0.431,"OK","N/A (2D)"
+"EROS-8 Bidimensional 2D-GRM (FIML 0->NA, N=288)",288,8,4,TRUE,TRUE,19.85,3,0.000182,0.14,0.469,"OK","N/A (2D)"

@@ -1,0 +1,11 @@
+"Variable","n_con_Activacion","M_con","DE_con","n_sin_Activacion","M_sin","DE_sin","p_t","p_Wilcoxon"
+"Edad (años)",232,33.64,11.65,57,34.84,12.5,0.5109,0.539
+"Tiempo de consumo",232,12.08,9.5,57,13.32,10.51,0.4194,0.542
+"Tratamientos previos",232,2.31,3.2,57,1.91,2.59,0.3306,0.2758
+"EROS-8 Total",232,24.43,5.49,57,25.95,4.81,0.0404,0.0473
+"EROS-8 Factor 1 (Social)",232,15.7,3.95,57,16.6,3.17,0.0719,0.1862
+"EROS-8 Factor 2 (Negativo)",232,8.73,2.54,57,9.35,2.67,0.1151,0.0632
+"BADS Activación (reconstruida de ítems)",231,28.7,10.19,57,29.26,9.7,0.6991,0.7759
+"BADS Evitación/Rumia (reconstruida)",231,25.54,13.99,57,28.56,12.66,0.1177,0.1259
+"BADS Afectación del trabajo (reconstruida)",231,21.52,8.16,57,23.53,8.01,0.0951,0.0793
+"BADS Afectación vida social (reconstruida)",231,17.39,9.12,57,19.32,8.94,0.1506,0.1372

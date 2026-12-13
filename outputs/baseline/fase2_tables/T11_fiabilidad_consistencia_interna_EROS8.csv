@@ -1,0 +1,4 @@
+"Escala","N_items","N","Alpha_Cronbach","Alpha_IC95","Alpha_Ordinal","Omega_1F_Poly","Omega_1F_ML","Omega_ML_IC95","Nota","Omega_2F_Total","Omega_h_2F"
+"EROS-8 Total",8,289,0.792,"[0.732, 0.837]",0.857,0.86,0.798,"[0.743, 0.839]","Total 8 ítems (advertencia: estructura bidimensional; ver omega_total 2F)",0.888,0.6
+"EROS-8 Factor 1 (Social)",5,289,0.811,"[0.754, 0.851]",0.874,0.874,0.814,"[0.767, 0.859]","Subescala unidimensional (5 ítems)",NA,NA
+"EROS-8 Factor 2 (Negativo)",3,289,0.644,"[0.547, 0.718]",0.732,0.733,0.647,"[0.555, 0.726]","Subescala unidimensional (3 ítems)",NA,NA

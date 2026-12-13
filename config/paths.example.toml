@@ -1,0 +1,9 @@
+# Ejemplo de rutas locales (copiar a config/paths.local.toml, ignorado por Git)
+# También pueden pasarse mediante variables de entorno:
+#   EROS_MAESTRA_PATH  -> ruta al archivo BADS_EROS.xlsx
+#   EROS_REGISTRO_PATH -> ruta al registro quincenal longitudinal (hoja EROS)
+#   EROS_RLIB_PATH     -> ruta opcional a biblioteca R local del proyecto
+
+[data]
+master_dataset = "/ruta/protegida/a/BADS_EROS.xlsx"
+longitudinal_registry = "/ruta/protegida/a/Registro_Quincenal_BADS_EROS_ATQ.xlsx"

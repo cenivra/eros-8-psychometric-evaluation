@@ -1,0 +1,3 @@
+id,logical_id,filename,format,size_bytes,sha256,recorded_at,description
+DAT-MAESTRA,EXTERNAL_DATA_DIR/BADS_EROS.xlsx,BADS_EROS.xlsx,xlsx,97298,66a0649b6b48b9b687c58596bd99f0d5b659c1e99714a5dca700c165c3e53f21,2026-12-13T00:20:17Z,Base maestra transversal EROS-10 y BADS-25 (N=289)
+DAT-REGISTRO,EXTERNAL_REGISTRY_FILE,Registro Quincenal BADS EROS ATQ.xlsx,xlsx,192348,108ef7d5d9b67ca37e2cdd259c98a133e05cb531b1d00192531d4676bb04b730,2026-12-13T00:20:17Z,Registro clínico quincenal longitudinal (hoja EROS)

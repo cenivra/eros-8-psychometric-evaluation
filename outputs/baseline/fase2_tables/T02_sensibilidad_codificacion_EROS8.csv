@@ -1,0 +1,5 @@
+"Escenario","N_completo","Media_Total","DE_Total","Alpha_Total","Alpha_F1","Alpha_F2","CFI_scaled","RMSEA_scaled","SRMR","r_F1_F2_CFA","r_Tot_Activacion","r_F2_Activacion","r_F2_Evitacion"
+"1. Base tal cual (N=289, 0 incluido, sin invertir F2)",289,24.73,5.39,0.792,0.811,0.644,0.962,0.1,0.055,0.602,0.277,0.06,0.173
+"2. Excluyendo ID 88 todo-ceros (N=288, sin invertir F2)",288,24.81,5.2,0.776,0.799,0.629,0.957,0.095,0.059,0.563,0.267,0.046,0.163
+"3. Ceros como NA -> casos completos (N=285, sin invertir F2)",285,24.84,5.21,0.782,0.801,0.634,0.959,0.093,0.058,0.582,0.265,0.044,0.165
+"4. Ceros como NA + F2 invertida 5-X (N=285)",285,22,3.62,0.392,0.801,0.634,0.959,0.093,0.058,-0.582,0.32,-0.044,-0.165

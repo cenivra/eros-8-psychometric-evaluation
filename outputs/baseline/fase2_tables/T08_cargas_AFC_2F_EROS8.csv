@@ -1,0 +1,9 @@
+"lhs","rhs","est.std","se","pvalue","R2"
+"Factor1_Social","P1",0.759,0.032,0,0.576
+"Factor1_Social","P3",0.826,0.029,0,0.682
+"Factor1_Social","P4",0.797,0.031,0,0.635
+"Factor1_Social","P8",0.756,0.033,0,0.572
+"Factor1_Social","P10",0.708,0.039,0,0.501
+"Factor2_Negativo","P2",0.647,0.047,0,0.419
+"Factor2_Negativo","P5",0.678,0.048,0,0.46
+"Factor2_Negativo","P9",0.768,0.053,0,0.59
