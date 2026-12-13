@@ -14,7 +14,7 @@ Su propósito es conservar una ruta verificable entre:
 - la formalización matemática determinista;
 - el registro de decisiones, desviaciones y trazabilidad.
 
-> [!IMPORTANT]
+> [!IMPORTANTE]
 > Este repositorio no distribuye datos clínicos ni identificadores de
 > participantes. Los archivos originales permanecen fuera del Git y deben
 > proporcionarse localmente con autorización institucional.
