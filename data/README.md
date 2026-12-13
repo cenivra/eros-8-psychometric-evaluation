@@ -10,4 +10,4 @@ Los archivos originales (`BADS_EROS.xlsx` y el registro clínico quincenal longi
    - `EROS_REGISTRO_PATH`: ruta local al archivo Excel del registro quincenal (hoja `EROS`).
    - `EROS_RLIB_PATH` (opcional): ruta a una biblioteca R local si no usa las librerías del sistema.
 3. Verifique la integridad de sus archivos contra las huellas SHA-256 registradas en `provenance/manifests/dataset_fingerprints.csv`.
-4. La carpeta `data/synthetic/` contiene únicamente un fixture sintético no clínico para pruebas unitarias e integración automatizadas.
+4. Las pruebas sintéticas crean sus propios datos temporales fuera del repositorio y no requieren archivos dentro de `data/`.

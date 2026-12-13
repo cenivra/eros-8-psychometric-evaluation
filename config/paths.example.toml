@@ -1,9 +1,25 @@
-# Ejemplo de rutas locales (copiar a config/paths.local.toml, ignorado por Git)
-# También pueden pasarse mediante variables de entorno:
-#   EROS_MAESTRA_PATH  -> ruta al archivo BADS_EROS.xlsx
-#   EROS_REGISTRO_PATH -> ruta al registro quincenal longitudinal (hoja EROS)
-#   EROS_RLIB_PATH     -> ruta opcional a biblioteca R local del proyecto
+# Plantilla local de rutas protegidas.
+#
+# Preparación:
+#   1. Copie este archivo como config/paths.local.toml.
+#   2. Reemplace cada RUTA_PROTEGIDA por la ubicación real en su equipo.
+#   3. No agregue ni confirme config/paths.local.toml: está excluido por Git.
+#
+# En Windows use rutas con separadores "/" o escape "\" como "\\".
+# Los ejemplos siguientes son placeholders deliberados y no contienen rutas reales.
+#
+# Precedencia: las variables de entorno tienen prioridad sobre este archivo:
+#   EROS_MAESTRA_PATH  -> archivo BADS_EROS.xlsx
+#   EROS_REGISTRO_PATH -> registro quincenal longitudinal (hoja EROS)
+#   EROS_RLIB_PATH     -> biblioteca local opcional de paquetes R
 
 [data]
-master_dataset = "/ruta/protegida/a/BADS_EROS.xlsx"
-longitudinal_registry = "/ruta/protegida/a/Registro_Quincenal_BADS_EROS_ATQ.xlsx"
+# Conjunto transversal maestro con EROS-10, EROS-8 y BADS-25.
+master_dataset = "RUTA_PROTEGIDA/BADS_EROS.xlsx"
+
+# Registro longitudinal de seguimientos quincenales.
+# El script lee la hoja denominada "EROS".
+longitudinal_registry = "RUTA_PROTEGIDA/Registro_Quincenal_BADS_EROS_ATQ.xlsx"
+
+# Biblioteca R alternativa. Use una cadena vacía si desea las librerías del sistema.
+r_lib = ""

@@ -31,16 +31,27 @@ for r in rows:
         assert cur_sha == r["sha256_initial"], f"Original script modified! {r['id']}: {cur_sha} != {r['sha256_initial']}"
         ext_checked += 1
 
-# 2. Verificar ausencia de rutas personales o absolutas en TODOS los scripts y config
-forbidden = [r"G:/Mi unidad", r"C:\\Users\\", r"C:/Users/", r"saraq", r"Under The Tree", r"zarakael"]
-check_dirs = ["scripts/R/common_paths.R", "scripts/R/exploratory", "scripts/R/fase2", "scripts/R/fase3", "scripts/R/fase4_figuras", "config"]
+# 2. Verificar ausencia de rutas personales o absolutas en scripts, configuración y pruebas
+forbidden_patterns = (
+    r'["\'][A-Za-z]:[\\/][^"\']*["\']',
+    r'["\']/(Users|home)/[^"\']*["\']',
+)
+check_dirs = [
+    "scripts/R/common_paths.R",
+    "scripts/R/exploratory",
+    "scripts/R/fase2",
+    "scripts/R/fase3",
+    "scripts/R/fase4_figuras",
+    "tests",
+    "config",
+]
 for rel in check_dirs:
     p = os.path.join(REPO, rel)
     files = [p] if os.path.isfile(p) else [os.path.join(dp, fn) for dp, _, fns in os.walk(p) for fn in fns]
     for fp in files:
         with open(fp, encoding="utf-8", errors="ignore") as f:
             txt = f.read()
-        for pat in forbidden:
+        for pat in forbidden_patterns:
             assert not re.search(pat, txt, re.IGNORECASE), f"Forbidden pattern {pat!r} found in {fp}"
 
 # 3. Verificar ausencia de archivos de datos privados (.xlsx, .jasp, T_F3_01, base_analitica) en rutas rastreadas

@@ -1,5 +1,9 @@
 # test_pipeline_synthetic.R — Prueba de integración sobre fixture sintético en directorio temporal
-source("scripts/R/common_paths.R")
+args <- commandArgs(trailingOnly = FALSE)
+file_arg <- grep("^--file=", args, value = TRUE)
+start_dir <- if (length(file_arg) > 0) dirname(sub("^--file=", "", file_arg[1])) else getwd()
+repo_root <- normalizePath(file.path(start_dir, "..", ".."), winslash = "/", mustWork = FALSE)
+source(file.path(repo_root, "scripts", "R", "common_paths.R"), encoding = "UTF-8")
 
 set.seed(2026)
 n <- 120

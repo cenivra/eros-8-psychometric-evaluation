@@ -1,6 +1,9 @@
 # test_regression_against_baseline.R — Pruebas de regresión en vivo entre baseline y reproduced
-source("scripts/R/common_paths.R")
-repo_root <- find_repo_root()
+args <- commandArgs(trailingOnly = FALSE)
+file_arg <- grep("^--file=", args, value = TRUE)
+start_dir <- if (length(file_arg) > 0) dirname(sub("^--file=", "", file_arg[1])) else getwd()
+repo_root <- normalizePath(file.path(start_dir, "..", ".."), winslash = "/", mustWork = FALSE)
+source(file.path(repo_root, "scripts", "R", "common_paths.R"), encoding = "UTF-8")
 
 suites <- c("fase2_tables", "fase3_tables")
 allowed_version_diffs <- c(
